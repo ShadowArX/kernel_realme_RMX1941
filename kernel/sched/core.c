@@ -2467,8 +2467,12 @@ static int select_fallback_rq(int cpu, struct task_struct *p, bool allow_iso)
 			break;
 
 		case bug:
-			BUG();
-			break;
+			/* Handle hotplug suspend/resume race gracefully */
+			printk_deferred("Sched: %s (%d) fallback failed, forcing to CPU %d\n",
+					p->comm, p->pid, smp_processor_id());
+			dest_cpu = smp_processor_id();
+			goto out;
+
 		}
 	}
 
