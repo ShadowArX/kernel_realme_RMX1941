@@ -68,7 +68,7 @@ $(DRVGEN_FILE_LIST): $(DRVGEN_TOOL) $(DWS_FILE) $(DRVGEN_FIG) $(PROJ_DTS_FILES)
 		dws_path=$(srctree)/$(DRVGEN_PATH)/$$base_prj.dws ;\
 		if [ -f $$dws_path ] ; then \
 			mkdir -p $$prj_path ;\
-			/tmp/src/android/prebuilts/build-tools/linux-x86/bin/py2-cmd $(DRVGEN_TOOL) $$dws_path $$prj_path $$prj_path cust_dtsi;\
+			/usr/local/bin/python2.7 $(DRVGEN_TOOL) $$dws_path $$prj_path $$prj_path cust_dtsi;\
 		fi \
 	done
 
